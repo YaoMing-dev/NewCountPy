@@ -42,3 +42,5 @@ data/*.db
 # OS
 .DS_Store
 Thumbs.db
+yolov8*.pt
+yolov8*.pt
