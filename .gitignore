@@ -44,3 +44,4 @@ data/*.db
 Thumbs.db
 yolov8*.pt
 yolov8*.pt
+*.pt
