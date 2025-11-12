@@ -2,20 +2,17 @@
 cls
 echo.
 echo ╔════════════════════════════════════════════════════════════╗
-echo ║          COUNTPY-COUNTER - ULTRA MODE (DEFAULT)            ║
+echo ║          COUNTPY-COUNTER - ULTRA EDITION                   ║
 echo ╚════════════════════════════════════════════════════════════╝
 echo.
+echo Giao diện: CustomTkinter (Modern, Lightweight)
 echo Detection: Ultra Engine (Ensemble + TTA)
-echo   ✓ Maximum accuracy for ALL chair types
-echo   ✓ Multi-model ensemble
+echo   ✓ YOLOv8x + YOLOv8l ensemble
 echo   ✓ Test Time Augmentation
-echo   ✓ Ultra-low threshold for chairs (0.15)
+echo   ✓ Maximum accuracy for chairs
 echo.
-echo NOTE: Use run_enhanced.bat for faster mode
+echo NOTE: Lần chạy đầu sẽ tải model (~3-5 phút)
 echo.
-
-:: Default to Ultra engine
-if not defined COUNTPY_ULTRA set COUNTPY_ULTRA=1
 
 python src\main.py
 

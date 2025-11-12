@@ -26,10 +26,10 @@ echo [3/5] Cài PyTorch 2.1.2...
 pip install torch==2.1.2 torchvision==0.16.2 torchaudio==2.1.2 --index-url https://download.pytorch.org/whl/cpu --quiet
 
 echo [4/5] Cài dependencies còn lại...
-pip install ultralytics opencv-python PyQt5 Pillow pandas openpyxl python-dateutil --quiet
+pip install ultralytics opencv-python customtkinter Pillow pandas openpyxl python-dateutil --quiet
 
 echo [5/5] Kiểm tra...
-python -c "import torch, numpy, cv2, PyQt5; from ultralytics import YOLO; print('\n✓ Tất cả đã cài đặt thành công!')" 2>nul
+python -c "import torch, numpy, cv2, customtkinter; from ultralytics import YOLO; print('\n✓ Tất cả đã cài đặt thành công!')" 2>nul
 
 if %errorlevel% equ 0 (
     echo.

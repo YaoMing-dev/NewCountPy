@@ -1,0 +1,2 @@
+# Build Requirements for creating EXE
+pyinstaller>=6.0.0

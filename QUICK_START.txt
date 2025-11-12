@@ -1,0 +1,55 @@
+╔════════════════════════════════════════════════════════════╗
+║        COUNTPY-COUNTER v2.0 - HƯỚNG DẪN NHANH              ║
+╚════════════════════════════════════════════════════════════╝
+
+🚀 CÁCH SỬ DỤNG:
+
+1. Double-click file "CountPy-Counter.exe"
+2. Đợi ~10-20 giây khởi động (lần đầu chậm)
+3. Ứng dụng sẽ mở ra!
+
+📋 CÁC TAB:
+
+📸 Ảnh Đơn
+- Bấm "Chọn Ảnh" → Chọn file
+- Bấm "Detect" → Xem kết quả
+- Bấm "Lưu" → Lưu vào lịch sử
+
+📹 Camera
+- Bấm "Start" → Camera chạy
+- Bấm "Detect Frame" → Phát hiện
+- Bấm "Snapshot" → Chụp và lưu
+
+📁 Nhiều Ảnh
+- Bấm "Chọn Files" hoặc "Chọn Folder"
+- Bấm "Xử Lý" → Đợi xử lý
+- Bấm "Export CSV/Excel" → Xuất kết quả
+
+📊 Lịch Sử
+- Xem tất cả lần phát hiện đã lưu
+
+⚠️ LƯU Ý:
+
+- KHÔNG xóa file .pt (models)
+- KHÔNG di chuyển file .exe ra khỏi folder
+- Lần chạy đầu có thể chậm 10-20s
+
+🔧 NẾU GẶP LỖI:
+
+Lỗi: "Không mở được camera"
+→ Chọn Camera 1 hoặc Camera 2
+
+Lỗi: "Model not found"
+→ Check file yolov8x.pt và yolov8l.pt còn không
+
+App chạy chậm
+→ Đóng các app khác
+→ Xử lý ảnh nhỏ hơn
+
+📧 HỖ TRỢ:
+
+Xem README.md để biết thêm chi tiết.
+
+╔════════════════════════════════════════════════════════════╗
+║              Made with ❤️ using AI                        ║
+╚════════════════════════════════════════════════════════════╝

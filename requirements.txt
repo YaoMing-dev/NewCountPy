@@ -6,8 +6,8 @@
 ultralytics>=8.0.0
 opencv-python>=4.8.0
 
-# GUI
-PyQt5>=5.15.0
+# GUI (CustomTkinter - Modern & Lightweight)
+customtkinter>=5.2.0
 
 # Image Processing
 Pillow>=10.0.0
