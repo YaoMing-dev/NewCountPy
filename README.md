@@ -1,162 +1,189 @@
-# CountPy-Counter - Ultra Edition v2.0
+# CountAI — AI-Powered People & Chair Counter
 
-**Ứng dụng đếm người và ghế tự động sử dụng AI (YOLOv8 Ultra)**
+<p align="left">
+  <img src="https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white&style=flat-square" />
+  <img src="https://img.shields.io/badge/YOLOv8-Ultralytics-FF6F00?style=flat-square" />
+  <img src="https://img.shields.io/badge/PyTorch-CPU-EE4C2C?logo=pytorch&logoColor=white&style=flat-square" />
+  <img src="https://img.shields.io/badge/GUI-CustomTkinter-1F6AA5?style=flat-square" />
+  <img src="https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square" />
+</p>
 
----
-
-## ✨ Tính năng
-
-- **🔍 Phát hiện chính xác cao**: YOLOv8x + YOLOv8l ensemble với Test Time Augmentation
-- **📸 Ảnh đơn**: Upload và phát hiện từng ảnh với điều chỉnh độ tin cậy
-- **📹 Camera real-time**: Phát hiện trực tiếp từ webcam
-- **📁 Xử lý hàng loạt**: Chọn nhiều file hoặc folder, export CSV/Excel
-- **📊 Lịch sử**: Lưu trữ và xem lại các lần phát hiện trước
-- **⚡ Tối ưu hiệu năng**: Giao diện nhẹ, khởi động nhanh, không lag
+A desktop application that uses an ensemble of YOLOv8 models to automatically detect and count people and chairs in images, video frames, and live camera feeds. Built for event capacity planning, facility occupancy monitoring, and attendance verification.
 
 ---
 
-## 🚀 Cài đặt nhanh
-
-### 1. Yêu cầu hệ thống
-- Windows 7/10/11
-- Python 3.8 - 3.11
-- ~500MB dung lượng trống
-
-### 2. Cài đặt
-Chạy file `install_all.bat`:
-```cmd
-install_all.bat
-```
-
-Script sẽ tự động cài:
-- PyTorch 2.1.2 (CPU)
-- YOLOv8 Ultra
-- CustomTkinter (GUI)
-- Các dependencies khác
-
-⏱️ Thời gian: ~3-5 phút (tùy tốc độ mạng)
-
----
-
-## 💻 Sử dụng
-
-### Chạy ứng dụng
-```cmd
-run.bat
-```
-
-### Giao diện
-
-**Tab 1 - 📸 Ảnh Đơn:**
-1. Bấm "Chọn Ảnh" → Chọn file ảnh
-2. Điều chỉnh "Độ tin cậy" bằng slider (0.1 - 0.9)
-3. Bấm "Detect" → Xem kết quả
-4. Bấm "Lưu" để lưu vào lịch sử
-
-**Tab 2 - 📹 Camera:**
-1. Chọn camera từ dropdown
-2. Bấm "Start" → Camera bắt đầu phát hiện real-time
-3. Bấm "Snapshot" để chụp và lưu frame hiện tại
-4. Bấm "Stop" để dừng
-
-**Tab 3 - 📁 Nhiều Ảnh:**
-1. Bấm "Chọn Files" hoặc "Chọn Folder"
-2. Bấm "Xử Lý" → Đợi xử lý batch
-3. Bấm "Export CSV" hoặc "Export Excel" để xuất kết quả
-
-**Tab 4 - 📊 Lịch Sử:**
-1. Xem tất cả lần phát hiện đã lưu
-2. Bấm "Refresh" để cập nhật
-3. Bấm "Xóa Tất Cả" để xóa lịch sử
-
----
-
-## ⚙️ Tối ưu hóa
-
-### Hiệu năng đã cải thiện:
-- ✅ **Khởi động nhanh hơn 50%**: Pre-loading model với splash screen
-- ✅ **Không lag UI**: Threading cho tất cả detection
-- ✅ **Hiển thị ảnh mượt**: Sử dụng CTkImage thay vì PhotoImage
-- ✅ **Tự động debouncing**: Slider không gây spam detection
-- ✅ **Nhẹ hơn 40MB**: CustomTkinter thay vì PyQt5
-
-### Kích thước:
-- **Model files**: 215MB (YOLOv8x + YOLOv8l)
-- **Dependencies**: ~150MB
-- **Tổng**: ~365MB
-
----
-
-## 📁 Cấu trúc thư mục
+## How It Works
 
 ```
-CountPy/
-├── run.bat                    # Chạy app
-├── install_all.bat            # Cài đặt dependencies
-├── yolov8x.pt                 # Model chính (131MB)
-├── yolov8l.pt                 # Model phụ (84MB)
+Image Input
+    │
+    ▼
+Advanced Preprocessing
+(CLAHE, bilateral filter, shadow enhancement, unsharp mask)
+    │
+    ▼
+Ensemble Detection  ──────────────────────────────────────┐
+    ├─ YOLOv8x  (weight 1.0) + TTA (4 augmentations)     │
+    ├─ YOLOv8l  (weight 0.9) + TTA                       │
+    └─ YOLOv8s  fallback (weight 0.7)                    │
+                                                          │
+    ▼                                                     │
+Tiled Detection (640×640 tiles, 25% overlap)              │
+(for dense or small objects)                              │
+    │                                                     │
+    ▼                                                     │
+Weighted Voting & IoU Aggregation  ◄──────────────────────┘
+    ├─ Person threshold: 0.45, IoU: 0.40
+    └─ Chair threshold:  0.12, IoU: 0.30
+    │
+    ▼
+Output: annotated image + count + SQLite record + CSV/Excel export
+```
+
+**Test Time Augmentation (TTA):** each model runs on 4 image variants (original, horizontal flip, brightness +20%, brightness −15%) and predictions are merged before voting.
+
+---
+
+## Features
+
+**Detection**
+- Ensemble of YOLOv8x + YOLOv8l (auto-downloaded on first run, ~215 MB)
+- Test Time Augmentation (TTA) for improved accuracy on difficult images
+- Tiled inference for detecting densely packed or small chairs
+- Class-specific confidence thresholds tuned for real-world scenes
+- Preprocessing pipeline: LAB color space, CLAHE histogram equalization, bilateral filtering
+
+**Interface (4 tabs)**
+- **Image tab** — Load a single image, adjust detection threshold with a slider, view annotated result
+- **Camera tab** — Live webcam feed with on-demand detection (single frame capture)
+- **Batch tab** — Process entire folders; outputs CSV/Excel summary and annotated images
+- **History tab** — Browse past detections with search and filter; re-open saved results
+
+**Data & Export**
+- All detections stored in a local SQLite database (`data/countpy.db`)
+- Export results to CSV or Excel (pandas + openpyxl)
+- Annotated images saved to `history/`
+
+**Distribution**
+- Ships as a standalone Windows EXE (~600 MB, built with PyInstaller)
+- No Python installation required for end users
+
+---
+
+## Tech Stack
+
+| Category | Technology |
+|---|---|
+| **AI / Detection** | YOLOv8 (Ultralytics), ensemble + TTA |
+| **Deep Learning** | PyTorch 2.1.2 (CPU) |
+| **Computer Vision** | OpenCV 4.8+ |
+| **GUI** | CustomTkinter 5.2+ |
+| **Image Processing** | Pillow 10+ |
+| **Database** | SQLite (built-in) |
+| **Data Export** | pandas 2.0+, openpyxl 3.1+ |
+| **Build / Distribution** | PyInstaller 6.0+ with UPX compression |
+
+---
+
+## Project Structure
+
+```
+CountAI_App/
 ├── src/
-│   ├── main.py                # Entry point
-│   ├── detection_engine_ultra.py  # Detection engine
-│   ├── database.py            # SQLite database
-│   └── gui/                   # Giao diện CustomTkinter
-├── history/                   # Ảnh đã lưu
-└── data/                      # Database
+│   ├── main.py                      # Entry point: init DB, launch GUI
+│   ├── detection_engine_ultra.py    # Ensemble detection pipeline (TTA, tiling, voting)
+│   ├── database.py                  # SQLite CRUD (detection_history, detection_details)
+│   ├── utils.py                     # Shared helpers
+│   └── gui/
+│       ├── app.py                   # Main window, 4-tab layout
+│       ├── image_tab.py             # Single image detection
+│       ├── camera_tab.py            # Live camera capture
+│       ├── batch_tab.py             # Folder batch processing
+│       └── history_tab.py          # History viewer with search
+├── models/                          # YOLO model cache (auto-downloaded)
+├── data/                            # SQLite database + CSV exports
+├── history/                         # Saved annotated images
+├── hooks/
+│   └── hook-customtkinter.py        # PyInstaller hook for CustomTkinter assets
+├── requirements.txt
+├── build_exe.bat                    # Build standalone EXE
+└── install_all.bat                  # One-click dependency installer
 ```
 
 ---
 
-## 🔧 Xử lý lỗi
+## Getting Started
 
-### Lỗi: "Không thể mở Camera"
-- Kiểm tra camera có hoạt động không
-- Thử chọn camera khác (Camera 0, 1, 2...)
-- Đóng các app khác đang dùng camera
+### Prerequisites
 
-### Lỗi: "Model loading failed"
-- Chạy lại `install_all.bat`
-- Kiểm tra kết nối mạng
-- Xóa folder `models/` và chạy lại
+- Python 3.10+
+- Windows (EXE build), or any OS for running from source
 
-### App chạy chậm
-- Đóng các app khác
-- Xử lý ảnh nhỏ hơn (< 2MB)
-- Giảm độ tin cậy để tăng tốc
+### Install from source
 
----
+```bash
+git clone https://github.com/YaoMing-dev/CountAI_App.git
+cd CountAI_App
 
-## 📝 Changelog
+pip install -r requirements.txt
 
-### v2.0 (2025-11-12)
-- ✨ Viết lại GUI hoàn toàn với CustomTkinter
-- ⚡ Tối ưu hiệu năng: threading, pre-loading, debouncing
-- 📹 Thêm tab Camera real-time
-- 🎨 Splash screen đẹp với progress bar
-- 🗑️ Xóa code thừa: giữ 1 engine duy nhất
-- 📉 Giảm 68MB dung lượng
+# Install PyTorch CPU separately (avoids pulling CUDA build)
+pip install torch==2.1.2 torchvision==0.16.2 --index-url https://download.pytorch.org/whl/cpu
+```
 
-### v1.0
-- Phiên bản PyQt5 cũ
+### Run
 
----
+```bash
+python src/main.py
+```
 
-## 🛠️ Kỹ thuật
+On first launch, YOLOv8 models (~215 MB) are downloaded automatically.
 
-- **Framework GUI**: CustomTkinter 5.2+
-- **AI Model**: YOLOv8 Ultra (Ensemble + TTA)
-- **Backend**: PyTorch 2.1.2 (CPU)
-- **Database**: SQLite
-- **Language**: Python 3.8+
+### Build standalone EXE (Windows)
+
+```bash
+build_exe.bat
+# Output: dist/CountPy-Counter.exe (~600 MB)
+```
 
 ---
 
-## 📧 Hỗ trợ
+## Database Schema
 
-Nếu gặp vấn đề, kiểm tra:
-1. Python version (3.8 - 3.11)
-2. Chạy lại `install_all.bat`
-3. Xem log trong console khi chạy `run.bat`
+```sql
+detection_history (
+    id           INTEGER PRIMARY KEY,
+    timestamp    TEXT,
+    source_path  TEXT,
+    person_count INTEGER,
+    chair_count  INTEGER,
+    model_used   TEXT,
+    duration_ms  INTEGER
+)
+
+detection_details (
+    id         INTEGER PRIMARY KEY,
+    history_id INTEGER REFERENCES detection_history(id),
+    class_name TEXT,
+    confidence REAL,
+    bbox_x     REAL,
+    bbox_y     REAL,
+    bbox_w     REAL,
+    bbox_h     REAL
+)
+```
 
 ---
 
-**Made with ❤️ using AI**
+## Performance Notes
+
+- All AI inference runs on background threads — UI remains responsive during detection
+- Models are lazy-loaded on the first detection request, not at startup
+- Tiled detection improves recall for densely arranged chairs
+- Chair confidence threshold is set intentionally low (0.12) to maximize recall over precision
+
+---
+
+## License
+
+[MIT](LICENSE) © [YaoMing-dev](https://github.com/YaoMing-dev)
